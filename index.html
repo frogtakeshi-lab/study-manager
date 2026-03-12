@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="StudyFlow - 勉強管理アプリ。タイマー・フラッシュカード・習慣トラッカーで学習を管理">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="StudyFlow">
+    <title>StudyFlow - 勉強管理アプリ</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/timer.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/todo.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/flashcards.css">
+    <link rel="stylesheet" href="css/planner.css">
+    <link rel="stylesheet" href="css/habits.css">
+    <link rel="stylesheet" href="css/notes.css">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <!-- モバイルハンバーガーメニュー -->
+    <button id="hamburger-btn" class="hamburger-btn" aria-label="メニュー">
+        <span></span><span></span><span></span>
+    </button>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- サイドバー -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">StudyFlow</span>
+            </div>
+        </div>
+        <ul class="nav-list">
+            <li><button class="nav-item active" data-page="timer" id="nav-timer"><span class="nav-icon">🕐</span><span
+                        class="nav-label">タイマー</span></button></li>
+            <li><button class="nav-item" data-page="flashcards" id="nav-flashcards"><span
+                        class="nav-icon">📇</span><span class="nav-label">フラッシュカード</span></button></li>
+            <li><button class="nav-item" data-page="planner" id="nav-planner"><span class="nav-icon">📅</span><span
+                        class="nav-label">学習計画</span></button></li>
+            <li><button class="nav-item" data-page="habits" id="nav-habits"><span class="nav-icon">🔄</span><span
+                        class="nav-label">習慣</span></button></li>
+            <li><button class="nav-item" data-page="notes" id="nav-notes"><span class="nav-icon">📝</span><span
+                        class="nav-label">メモ</span></button></li>
+            <li><button class="nav-item" data-page="dashboard" id="nav-dashboard"><span class="nav-icon">📊</span><span
+                        class="nav-label">統計</span></button></li>
+            <li><button class="nav-item" data-page="todo" id="nav-todo"><span class="nav-icon">✅</span><span
+                        class="nav-label">ToDo</span></button></li>
+            <li><button class="nav-item" data-page="settings" id="nav-settings"><span class="nav-icon">⚙️</span><span
+                        class="nav-label">設定</span></button></li>
+        </ul>
+        <div class="sidebar-footer">
+            <!-- BGM Toggle -->
+            <button id="bgm-toggle" class="sidebar-footer-btn" title="BGM">
+                <span class="dark-mode-icon" id="bgm-icon">🔇</span>
+            </button>
+            <button id="dark-mode-toggle" class="dark-mode-btn" title="ダークモード切替">
+                <span class="dark-mode-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main id="main-content" class="main-content">
+
+        <!-- ============ タイマーページ ============ -->
+        <section id="page-timer" class="page active">
+            <div class="page-header">
+                <h1>タイマー</h1>
+                <p class="page-subtitle" id="quote-display">集中して頑張ろう！</p>
+            </div>
+            <div class="timer-container">
+                <div class="timer-card glass-card">
+                    <div class="timer-subject-select">
+                        <label for="timer-subject">科目:</label>
+                        <select id="timer-subject" class="select-input">
+                            <option value="general">一般</option>
+                        </select>
+                    </div>
+                    <!-- タイマーモードタブ（ポモドーロ + ストップウォッチ） -->
+                    <div class="timer-mode-tabs">
+                        <button class="timer-tab active" data-mode="focus" id="tab-focus">集中</button>
+                        <button class="timer-tab" data-mode="break" id="tab-break">休憩</button>
+                        <button class="timer-tab" data-mode="longbreak" id="tab-longbreak">長休憩</button>
+                        <button class="timer-tab stopwatch-tab" data-mode="stopwatch" id="tab-stopwatch">⏱
+                            ストップウォッチ</button>
+                    </div>
+                    <div class="timer-ring-wrapper">
+                        <svg class="timer-ring" viewBox="0 0 260 260">
+                            <circle class="timer-ring-bg" cx="130" cy="130" r="120" />
+                            <circle class="timer-ring-progress" cx="130" cy="130" r="120" id="timer-progress" />
+                        </svg>
+                        <div class="timer-display">
+                            <span id="timer-minutes">25</span>
+                            <span class="timer-colon">:</span>
+                            <span id="timer-seconds">00</span>
+                        </div>
+                        <div id="timer-mode-label" class="timer-mode-label mode-focus">集中</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="timer-start" class="btn btn-primary btn-lg"><span>▶</span> スタート</button>
+                        <button id="timer-pause" class="btn btn-secondary btn-lg" style="display:none;"><span>⏸</span>
+                            一時停止</button>
+                        <button id="timer-reset" class="btn btn-ghost btn-lg"><span>↺</span> リセット</button>
+                    </div>
+                    <div class="timer-session-info">
+                        <div class="session-count"><span class="session-label">セッション</span><span id="session-count"
+                                class="session-value">0</span></div>
+                        <div class="session-total"><span class="session-label">今日の合計</span><span id="today-total"
+                                class="session-value">0:00</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ フラッシュカードページ ============ -->
+        <section id="page-flashcards" class="page">
+            <div class="page-header">
+                <h1>フラッシュカード</h1>
+                <p class="page-subtitle">忘却曲線に基づいたスマート復習</p>
+            </div>
+            <div class="fc-container">
+                <!-- デッキ一覧 & カード学習 -->
+                <div class="fc-sidebar glass-card">
+                    <h2>デッキ一覧</h2>
+                    <div class="fc-deck-add">
+                        <input type="text" id="fc-deck-name" class="text-input" placeholder="新しいデッキ名">
+                        <button id="fc-deck-add-btn" class="btn btn-primary btn-sm">追加</button>
+                    </div>
+                    <div id="fc-deck-list" class="fc-deck-list"></div>
+                    <div class="fc-review-info mt-2">
+                        <span class="fc-review-badge" id="fc-review-count">📌 復習: 0枚</span>
+                    </div>
+                </div>
+                <div class="fc-main">
+                    <!-- カード追加フォーム -->
+                    <div class="fc-add-form glass-card" id="fc-add-form" style="display:none;">
+                        <h2>カード追加</h2>
+                        <div class="fc-form-row">
+                            <div class="fc-form-field"><label>表面（問題）</label><textarea id="fc-front" class="text-input"
+                                    rows="3" placeholder="問題を入力..."></textarea></div>
+                            <div class="fc-form-field"><label>裏面（答え）</label><textarea id="fc-back" class="text-input"
+                                    rows="3" placeholder="答えを入力..."></textarea></div>
+                        </div>
+                        <button id="fc-card-add-btn" class="btn btn-primary">カードを追加</button>
+                    </div>
+                    <!-- 学習モード -->
+                    <div class="fc-study" id="fc-study" style="display:none;">
+                        <div class="fc-card-wrapper">
+                            <div class="fc-card" id="fc-card" onclick="Flashcards.flipCard()">
+                                <div class="fc-card-inner" id="fc-card-inner">
+                                    <div class="fc-card-front">
+                                        <p id="fc-card-front-text">表面</p>
+                                    </div>
+                                    <div class="fc-card-back">
+                                        <p id="fc-card-back-text">裏面</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="fc-hint text-muted">クリックで裏返す</p>
+                        </div>
+                        <div class="fc-rating" id="fc-rating" style="display:none;">
+                            <p>どのくらい覚えていた？</p>
+                            <div class="fc-rating-btns">
+                                <button class="btn btn-danger btn-sm" onclick="Flashcards.rateCard(1)">😣 忘れた</button>
+                                <button class="btn btn-secondary btn-sm" onclick="Flashcards.rateCard(2)">🤔 曖昧</button>
+                                <button class="btn btn-primary btn-sm" onclick="Flashcards.rateCard(3)">😊 覚えてた</button>
+                                <button class="btn btn-sm" style="background:#10b981;color:#fff"
+                                    onclick="Flashcards.rateCard(4)">🎯 完璧</button>
+                            </div>
+                        </div>
+                        <div class="fc-progress-bar">
+                            <div class="fc-progress-fill" id="fc-progress-fill"></div>
+                        </div>
+                        <p class="fc-counter text-muted" id="fc-counter">0 / 0</p>
+                    </div>
+                    <!-- 空状態 -->
+                    <div class="fc-empty" id="fc-empty">
+                        <span class="fc-empty-icon">📇</span>
+                        <p>デッキを選択するか、新しいデッキを作成してください</p>
+                    </div>
+                    <!-- カード一覧 -->
+                    <div class="fc-card-list glass-card" id="fc-card-list" style="display:none;">
+                        <div class="fc-card-list-header">
+                            <h2 id="fc-card-list-title">カード一覧</h2>
+                            <div>
+                                <button id="fc-start-study" class="btn btn-primary btn-sm">🎓 学習開始</button>
+                                <button id="fc-start-review" class="btn btn-secondary btn-sm">📌 復習</button>
+                            </div>
+                        </div>
+                        <div id="fc-cards-container" class="fc-cards-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 学習計画ページ ============ -->
+        <section id="page-planner" class="page">
+            <div class="page-header">
+                <h1>学習計画</h1>
+                <p class="page-subtitle">何を・いつ・何時間やるか計画しよう</p>
+            </div>
+            <div class="planner-container">
+                <div class="planner-add glass-card">
+                    <h2>予定を追加</h2>
+                    <div class="planner-form">
+                        <div class="planner-form-row">
+                            <div class="setting-item"><label for="plan-date">日付</label><input type="date" id="plan-date"
+                                    class="text-input"></div>
+                            <div class="setting-item"><label for="plan-subject">科目</label><select id="plan-subject"
+                                    class="select-input">
+                                    <option value="general">一般</option>
+                                </select></div>
+                            <div class="setting-item"><label for="plan-duration">時間（分）</label><input type="number"
+                                    id="plan-duration" class="text-input" value="60" min="5" max="480"></div>
+                        </div>
+                        <div class="planner-form-row">
+                            <div class="setting-item" style="flex:1"><label for="plan-memo">内容メモ</label><input
+                                    type="text" id="plan-memo" class="text-input" placeholder="やること..."></div>
+                            <button id="plan-add-btn" class="btn btn-primary" style="align-self:flex-end">追加</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- カレンダービュー -->
+                <div class="planner-calendar glass-card">
+                    <div class="planner-cal-header">
+                        <button id="plan-prev-week" class="btn btn-ghost btn-sm">◀</button>
+                        <h2 id="plan-week-label">今週</h2>
+                        <button id="plan-next-week" class="btn btn-ghost btn-sm">▶</button>
+                    </div>
+                    <div class="planner-week" id="planner-week"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 習慣トラッカーページ ============ -->
+        <section id="page-habits" class="page">
+            <div class="page-header">
+                <h1>習慣トラッカー</h1>
+                <p class="page-subtitle">毎日の学習習慣を管理しよう</p>
+            </div>
+            <div class="habits-container">
+                <div class="habit-add glass-card">
+                    <div class="habit-add-row">
+                        <input type="text" id="habit-name" class="text-input" placeholder="新しい習慣（例: 英語30分）">
+                        <select id="habit-freq" class="select-input">
+                            <option value="daily">毎日</option>
+                            <option value="weekday">平日</option>
+                        </select>
+                        <button id="habit-add-btn" class="btn btn-primary">追加</button>
+                    </div>
+                </div>
+                <div class="habit-date-nav">
+                    <button id="habit-prev" class="btn btn-ghost btn-sm">◀</button>
+                    <span id="habit-date-label" class="habit-date-label">今日</span>
+                    <button id="habit-next" class="btn btn-ghost btn-sm">▶</button>
+                </div>
+                <div id="habit-list" class="habit-list"></div>
+                <div class="habit-streak-section glass-card">
+                    <h2>📈 習慣スコア</h2>
+                    <div id="habit-streaks"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ メモページ ============ -->
+        <section id="page-notes" class="page">
+            <div class="page-header">
+                <h1>メモ</h1>
+                <p class="page-subtitle">科目ごとにメモを残そう</p>
+            </div>
+            <div class="notes-container">
+                <div class="notes-sidebar glass-card">
+                    <div class="notes-add">
+                        <input type="text" id="note-title-input" class="text-input" placeholder="新しいメモ">
+                        <select id="note-subject-select" class="select-input">
+                            <option value="general">一般</option>
+                        </select>
+                        <button id="note-add-btn" class="btn btn-primary btn-sm">追加</button>
+                    </div>
+                    <div id="notes-list" class="notes-list"></div>
+                </div>
+                <div class="notes-editor glass-card" id="notes-editor">
+                    <div class="notes-editor-header" id="notes-editor-header" style="display:none;">
+                        <input type="text" id="note-edit-title" class="text-input note-title-edit" placeholder="タイトル">
+                        <span id="note-saved-indicator" class="text-muted">保存済み</span>
+                    </div>
+                    <textarea id="note-content" class="note-textarea" placeholder="メモを選択してください..." disabled></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 統計ダッシュボードページ ============ -->
+        <section id="page-dashboard" class="page">
+            <div class="page-header">
+                <h1>統計ダッシュボード</h1>
+                <p class="page-subtitle">勉強の記録を振り返ろう</p>
+            </div>
+            <!-- タブ: 概要 / タイムライン / レポート -->
+            <div class="dash-tabs">
+                <button class="dash-tab active" data-dtab="overview" id="dtab-overview">概要</button>
+                <button class="dash-tab" data-dtab="timeline" id="dtab-timeline">タイムライン</button>
+                <button class="dash-tab" data-dtab="reports" id="dtab-reports">レポート</button>
+            </div>
+            <div class="dashboard-container">
+                <!-- 概要タブ -->
+                <div class="dash-panel active" id="dpanel-overview">
+                    <div class="summary-cards">
+                        <div class="summary-card glass-card">
+                            <div class="summary-icon">🔥</div>
+                            <div class="summary-info"><span class="summary-value" id="stat-today">0:00</span><span
+                                    class="summary-label">今日の勉強</span></div>
+                        </div>
+                        <div class="summary-card glass-card">
+                            <div class="summary-icon">📅</div>
+                            <div class="summary-info"><span class="summary-value" id="stat-week">0:00</span><span
+                                    class="summary-label">今週の合計</span></div>
+                        </div>
+                        <div class="summary-card glass-card">
+                            <div class="summary-icon">🏆</div>
+                            <div class="summary-info"><span class="summary-value" id="stat-streak">0日</span><span
+                                    class="summary-label">連続学習</span></div>
+                        </div>
+                        <div class="summary-card glass-card">
+                            <div class="summary-icon">🎯</div>
+                            <div class="summary-info"><span class="summary-value" id="stat-goal">0%</span><span
+                                    class="summary-label">目標達成率</span></div>
+                        </div>
+                    </div>
+                    <div class="goal-progress-section glass-card">
+                        <h2>今日の目標</h2>
+                        <div class="goal-progress-bar-wrapper">
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill" id="goal-progress-fill" style="width:0%"></div>
+                            </div><span class="goal-progress-text" id="goal-progress-text">0 / 0 分</span>
+                        </div>
+                    </div>
+                    <div class="chart-section glass-card">
+                        <div class="chart-header">
+                            <h2>週間勉強時間</h2>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="weekly-chart" width="700" height="300"></canvas></div>
+                    </div>
+                    <div class="chart-section glass-card">
+                        <div class="chart-header">
+                            <h2>科目別勉強時間</h2>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="subject-chart" width="700" height="300"></canvas></div>
+                    </div>
+                    <div class="heatmap-section glass-card">
+                        <h2>学習カレンダー</h2>
+                        <div class="heatmap-wrapper" id="heatmap-container"></div>
+                        <div class="heatmap-legend"><span class="heatmap-legend-label">少ない</span><span
+                                class="heatmap-cell" style="background:var(--heatmap-0)"></span><span
+                                class="heatmap-cell" style="background:var(--heatmap-1)"></span><span
+                                class="heatmap-cell" style="background:var(--heatmap-2)"></span><span
+                                class="heatmap-cell" style="background:var(--heatmap-3)"></span><span
+                                class="heatmap-cell" style="background:var(--heatmap-4)"></span><span
+                                class="heatmap-legend-label">多い</span></div>
+                    </div>
+                </div>
+                <!-- タイムラインタブ -->
+                <div class="dash-panel" id="dpanel-timeline">
+                    <div class="timeline-controls glass-card">
+                        <label for="timeline-date">日付:</label>
+                        <input type="date" id="timeline-date" class="text-input">
+                        <label for="timeline-subject-filter">科目:</label>
+                        <select id="timeline-subject-filter" class="select-input">
+                            <option value="all">すべて</option>
+                        </select>
+                    </div>
+                    <div id="timeline-list" class="timeline-list"></div>
+                </div>
+                <!-- レポートタブ -->
+                <div class="dash-panel" id="dpanel-reports">
+                    <div class="report-controls glass-card">
+                        <div class="report-period-tabs">
+                            <button class="btn btn-sm btn-primary" data-period="month" id="report-month">月間</button>
+                            <button class="btn btn-sm btn-ghost" data-period="year" id="report-year">年間</button>
+                        </div>
+                        <select id="report-month-select" class="select-input"></select>
+                    </div>
+                    <div class="report-content" id="report-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ToDoページ ============ -->
+        <section id="page-todo" class="page">
+            <div class="page-header">
+                <h1>ToDo リスト</h1>
+                <p class="page-subtitle">やるべきことを整理しよう</p>
+            </div>
+            <div class="todo-container">
+                <div class="todo-input-area glass-card">
+                    <div class="todo-input-row">
+                        <input type="text" id="todo-input" class="text-input" placeholder="新しいタスクを入力...">
+                        <select id="todo-subject-select" class="select-input">
+                            <option value="general">一般</option>
+                        </select>
+                        <select id="todo-priority-select" class="select-input">
+                            <option value="low">低</option>
+                            <option value="medium" selected>中</option>
+                            <option value="high">高</option>
+                        </select>
+                        <button id="todo-add-btn" class="btn btn-primary">追加</button>
+                    </div>
+                </div>
+                <div class="todo-filters">
+                    <button class="filter-btn active" data-filter="all" id="filter-all">すべて</button>
+                    <button class="filter-btn" data-filter="active" id="filter-active">未完了</button>
+                    <button class="filter-btn" data-filter="completed" id="filter-completed">完了</button>
+                </div>
+                <div id="todo-list" class="todo-list"></div>
+                <div class="todo-footer glass-card"><span id="todo-count">0 個のタスク</span><button
+                        id="todo-clear-completed" class="btn btn-ghost btn-sm">完了済みを削除</button></div>
+            </div>
+        </section>
+
+        <!-- ============ 設定ページ ============ -->
+        <section id="page-settings" class="page">
+            <div class="page-header">
+                <h1>設定</h1>
+                <p class="page-subtitle">アプリをカスタマイズしよう</p>
+            </div>
+            <div class="settings-container">
+                <div class="settings-section glass-card">
+                    <h2>⏱️ タイマー設定</h2>
+                    <div class="settings-grid">
+                        <div class="setting-item"><label for="setting-focus">集中時間（分）</label><input type="number"
+                                id="setting-focus" class="text-input" value="25" min="1" max="120"></div>
+                        <div class="setting-item"><label for="setting-break">休憩時間（分）</label><input type="number"
+                                id="setting-break" class="text-input" value="5" min="1" max="60"></div>
+                        <div class="setting-item"><label for="setting-longbreak">長休憩時間（分）</label><input type="number"
+                                id="setting-longbreak" class="text-input" value="15" min="1" max="60"></div>
+                        <div class="setting-item"><label for="setting-sessions">長休憩までのセッション数</label><input type="number"
+                                id="setting-sessions" class="text-input" value="4" min="1" max="10"></div>
+                    </div>
+                    <button id="save-timer-settings" class="btn btn-primary">保存</button>
+                </div>
+                <div class="settings-section glass-card">
+                    <h2>🎯 目標設定</h2>
+                    <div class="settings-grid">
+                        <div class="setting-item"><label for="setting-daily-goal">1日の目標（分）</label><input type="number"
+                                id="setting-daily-goal" class="text-input" value="120" min="1" max="1440"></div>
+                    </div>
+                    <button id="save-goal-settings" class="btn btn-primary">保存</button>
+                </div>
+                <div class="settings-section glass-card">
+                    <h2>🔔 通知設定</h2>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label><input type="checkbox" id="setting-notify-timer" checked> タイマー完了通知</label>
+                        </div>
+                        <div class="setting-item">
+                            <label><input type="checkbox" id="setting-notify-reminder" checked> 学習リマインダー</label>
+                        </div>
+                    </div>
+                    <button id="save-notify-settings" class="btn btn-primary">保存</button>
+                </div>
+                <div class="settings-section glass-card">
+                    <h2>🎵 BGM 設定</h2>
+                    <div class="settings-grid">
+                        <div class="setting-item"><label for="setting-bgm-type">環境音</label>
+                            <select id="setting-bgm-type" class="select-input">
+                                <option value="none">なし</option>
+                                <option value="rain">🌧️ 雨音</option>
+                                <option value="fire">🔥 焚き火</option>
+                                <option value="whitenoise">📻 ホワイトノイズ</option>
+                                <option value="wind">🍃 風</option>
+                            </select>
+                        </div>
+                        <div class="setting-item"><label for="setting-bgm-volume">音量</label><input type="range"
+                                id="setting-bgm-volume" min="0" max="100" value="30" class="range-input"></div>
+                    </div>
+                </div>
+                <div class="settings-section glass-card">
+                    <h2>📖 科目管理</h2>
+                    <div class="subject-add-row">
+                        <input type="text" id="subject-name-input" class="text-input" placeholder="科目名">
+                        <input type="color" id="subject-color-input" class="color-input" value="#6366f1">
+                        <button id="subject-add-btn" class="btn btn-primary">追加</button>
+                    </div>
+                    <div id="subject-list" class="subject-list"></div>
+                </div>
+                <div class="settings-section glass-card">
+                    <h2>💾 データ管理</h2>
+                    <div class="data-actions">
+                        <button id="export-data" class="btn btn-secondary">📥 エクスポート</button>
+                        <label for="import-data" class="btn btn-secondary" style="cursor:pointer;">📤 インポート</label>
+                        <input type="file" id="import-data" accept=".json" style="display:none;">
+                        <button id="clear-data" class="btn btn-danger">🗑️ 全データ削除</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <audio id="notification-sound" preload="auto">
+        <source
+            src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVggoeze2kwHTdrlrGSbj0jPlx+q6N/UzE3Yn6jkXhJKzRXcJmSeEssPVpxmJB4SS05XXKZkHdIK0BddpiNdUguQ2B5l4x0Ry5GY3uWi3JGMElmfZaJcEQySml/lohvQzNMa4CWh25DNk5tgpaGbUM4UW+DloVsQzpTcYSWhGtDO1VzhZSDaUM9V3WGlIJoQz9ZdoeTgWdDP1t4h5OAZkNBXXmIk39lQ0NfeoiTfmREQ2B7iZJ9Y0REYnyJknxjREVjfYmSe2JERmR+iZF6YkRHZH+JkXlhREdlgImQeGFESGaAiZB3YERKZ4GJj3ZgREtogomOdGBETGmCiY50YEROZ4OJjnJfRE9phImOcl5EUGqFiY1xXkRSa4WJjHBeRFNshomLb15EVW2HiYtuXURWboeJim1dRFdviYmKbF1EWHCJiYlsXERacImIiGtcRFtxiYiHalxEXHKJh4dpXERdc4mGhmlcRF50iYWFaFxEYHWJhYRnXERhdYmEg2dcRGJ2iYODZlxEY3eJgoJmW0RleImBgWVbRGZ5iYCAZVtEZ3mIf39kW0RoeYh+fmRbRGl6iH59Y1tEanyIfXxjW0RrfIh8e2NbRGx8h3t7YltEbX2He3piW0RufYd6eWJbRG99h3l4YVtEcH6HeHhhW0RxfoZ3d2BbRHJ/hnd2YFtEc3+GdnVgW0R0f4V1dV9bRHV/hXR0X1tEdn+FdHNfW0R3gIRzc15bRHiAhHJyXltEeYCEcXFeW0R6gINwcF1bRHuBg3BwXVtEfIGDb29dW0R9gYNubl1bRH6Bg21tXFtEf4GDbG1cW0SAgYJrbFxbRIGBgmprXFtEgoKCaWpcW0SDgoJoaVtbRISCgWdpW1tEhYKBZmhbW0SGgoFlZ1tbRIeCgGRnWltEiIJ/Y2ZaW0SJgn9iZlpbRIqDf2FlWltEi4N+YGRaW0SMg35fZFlaRI2DfV5jWVtEjoN9XWNZWw=="
+            type="audio/wav">
+    </audio>
+
+    <script src="js/quotes.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/bgm.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/flashcards.js"></script>
+    <script src="js/planner.js"></script>
+    <script src="js/habits.js"></script>
+    <script src="js/notes.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/todo.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

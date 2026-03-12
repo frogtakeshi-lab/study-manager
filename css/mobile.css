@@ -1,0 +1,387 @@
+/* =============================================
+   Mobile Responsive Styles
+   ============================================= */
+
+/* --- Hamburger Button --- */
+.hamburger-btn {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 200;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent-gradient);
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-fast);
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* --- Sidebar Overlay --- */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 90;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition: opacity var(--transition-normal);
+}
+
+/* ===== MOBILE: max-width 768px ===== */
+@media (max-width: 768px) {
+
+    /* Show hamburger */
+    .hamburger-btn {
+        display: flex;
+    }
+
+    /* Sidebar: off-canvas */
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 150;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    /* Main content: full width */
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 4rem;
+        /* Space for hamburger */
+    }
+
+    /* Page header */
+    .page-header {
+        margin-bottom: 1rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.85rem;
+    }
+
+    /* Glass cards */
+    .glass-card {
+        padding: 1rem;
+        border-radius: var(--radius-md);
+    }
+
+    /* Buttons */
+    .btn-lg {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    /* ---- Timer Page ---- */
+    .timer-container {
+        padding-top: 0;
+    }
+
+    .timer-card {
+        max-width: 100%;
+        padding: 1.5rem 1rem;
+    }
+
+    .timer-ring-wrapper {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 1.5rem;
+    }
+
+    .timer-display span {
+        font-size: 2.8rem;
+    }
+
+    .timer-mode-tabs {
+        margin-bottom: 1.5rem;
+    }
+
+    .timer-tab {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .timer-session-info {
+        gap: 1.5rem;
+        padding-top: 1rem;
+    }
+
+    .session-value {
+        font-size: 1.2rem;
+    }
+
+    .timer-mode-label {
+        font-size: 0.8rem;
+        margin-top: -0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    /* ---- Flashcard Page ---- */
+    .fc-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .fc-sidebar {
+        width: 100%;
+    }
+
+    .fc-main {
+        width: 100%;
+    }
+
+    .fc-card-wrapper {
+        perspective: none;
+    }
+
+    .fc-card {
+        width: 100%;
+        height: 200px;
+    }
+
+    .fc-form-row {
+        flex-direction: column;
+    }
+
+    /* ---- Planner Page ---- */
+    .planner-container {
+        flex-direction: column;
+    }
+
+    .planner-form-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .planner-week {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ---- Habits Page ---- */
+    .habit-add-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .habit-add-row .btn {
+        width: 100%;
+    }
+
+    /* ---- Notes Page ---- */
+    .notes-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .notes-sidebar {
+        width: 100%;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    .notes-editor {
+        width: 100%;
+        min-height: 300px;
+    }
+
+    .note-textarea {
+        min-height: 250px;
+    }
+
+    /* ---- Dashboard Page ---- */
+    .summary-cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .summary-card {
+        padding: 0.8rem;
+    }
+
+    .summary-icon {
+        font-size: 1.5rem;
+    }
+
+    .summary-value {
+        font-size: 1.2rem;
+    }
+
+    .summary-label {
+        font-size: 0.7rem;
+    }
+
+    .chart-wrapper canvas {
+        max-height: 200px;
+    }
+
+    .dash-tabs {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .dash-tab {
+        flex: 1;
+        min-width: auto;
+        font-size: 0.8rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .report-period-tabs {
+        flex-wrap: wrap;
+    }
+
+    /* ---- ToDo Page ---- */
+    .todo-input-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .todo-input-row .text-input {
+        width: 100%;
+    }
+
+    .todo-input-row .select-input {
+        width: 100%;
+    }
+
+    .todo-input-row .btn {
+        width: 100%;
+    }
+
+    .todo-filters {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .filter-btn {
+        flex: 1;
+        min-width: auto;
+        text-align: center;
+        font-size: 0.8rem;
+    }
+
+    /* ---- Settings Page ---- */
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-container {
+        gap: 1rem;
+    }
+
+    .subject-add-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .subject-add-row .btn {
+        width: 100%;
+    }
+
+    .data-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .data-actions .btn {
+        width: 100%;
+    }
+
+    /* Inputs full-width */
+    .text-input,
+    .select-input {
+        width: 100%;
+    }
+}
+
+/* ===== SMALL PHONES: max-width 400px ===== */
+@media (max-width: 400px) {
+    .main-content {
+        padding: 0.75rem;
+        padding-top: 3.5rem;
+    }
+
+    .timer-ring-wrapper {
+        width: 170px;
+        height: 170px;
+    }
+
+    .timer-display span {
+        font-size: 2.3rem;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        font-size: 1rem;
+    }
+}
+
+/* ===== TABLET: 769px - 1024px ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .main-content {
+        padding: 1.5rem;
+    }
+
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===== Safe area for notched phones ===== */
+@supports (padding: env(safe-area-inset-top)) {
+    .hamburger-btn {
+        top: calc(1rem + env(safe-area-inset-top));
+    }
+
+    .main-content {
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+}

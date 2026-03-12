@@ -1,0 +1,217 @@
+/* =============================================
+   Timer Page Styles
+   ============================================= */
+
+.timer-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 1rem;
+}
+
+.timer-card {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Subject select */
+.timer-subject-select {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.timer-subject-select .select-input {
+    min-width: 140px;
+}
+
+/* Mode tabs */
+.timer-mode-tabs {
+    display: flex;
+    gap: 0.25rem;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: 0.25rem;
+    margin-bottom: 2rem;
+}
+
+.timer-tab {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.timer-tab:hover {
+    color: var(--text-primary);
+}
+
+.timer-tab.active {
+    background: var(--accent-gradient);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+}
+
+/* Timer ring */
+.timer-ring-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto 2rem;
+}
+
+.timer-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-ring-bg {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 6;
+}
+
+.timer-ring-progress {
+    fill: none;
+    stroke: url(#timer-gradient);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 753.98;
+    /* 2 * π * 120 */
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s ease;
+    filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+/* Add gradient def via JS, fallback color */
+.timer-ring-progress {
+    stroke: var(--accent-primary);
+}
+
+.timer-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: baseline;
+    gap: 0.15rem;
+}
+
+.timer-display span {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-colon {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Mode label */
+.timer-mode-label {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+    padding: 0.3rem 1rem;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    transition: all var(--transition-fast);
+}
+
+.timer-mode-label.mode-focus {
+    color: var(--accent-primary);
+}
+
+.timer-mode-label.mode-break {
+    color: #10b981;
+}
+
+.timer-mode-label.mode-longbreak {
+    color: #f59e0b;
+}
+
+.timer-mode-label.mode-stopwatch {
+    color: var(--text-secondary);
+}
+
+/* Controls */
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+/* Session info */
+.timer-session-info {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.session-count,
+.session-total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.session-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.session-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+}
+
+/* Pulse animation when timer is active */
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+
+    50% {
+        box-shadow: 0 0 0 15px transparent;
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+.timer-card.running {
+    animation: pulse-ring 2s ease-in-out infinite;
+}

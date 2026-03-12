@@ -1,0 +1,349 @@
+/* =============================================
+   Habits CSS (included in planner.css)
+   Notes Page Styles
+   ============================================= */
+
+/* Notes layout */
+.notes-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    min-height: 500px;
+}
+
+.notes-sidebar {
+    padding: 1.25rem;
+}
+
+.notes-add {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.note-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.85rem;
+    border: 1px solid transparent;
+}
+
+.note-item:hover {
+    background: var(--border-color);
+}
+
+.note-item.active {
+    background: var(--accent-primary);
+    color: #fff;
+}
+
+.note-item-title {
+    flex: 1;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.note-item-tag {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-sm);
+    color: #fff;
+}
+
+.note-item-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.note-item:hover .note-item-delete {
+    opacity: 1;
+}
+
+.note-item.active .note-item-delete {
+    color: rgba(255, 255, 255, 0.7);
+    opacity: 1;
+}
+
+/* Editor */
+.notes-editor {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+}
+
+.notes-editor-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.note-title-edit {
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    border-radius: 0;
+    flex: 1;
+    padding: 0.4rem 0;
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.note-title-edit:focus {
+    border-bottom-color: var(--accent-primary);
+    box-shadow: none;
+}
+
+#note-saved-indicator {
+    font-size: 0.8rem;
+}
+
+.note-textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 350px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    resize: none;
+    outline: none;
+    padding: 0.5rem 0;
+}
+
+.note-textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =============================================
+   Dashboard Tabs & Timeline & Reports
+   ============================================= */
+
+.dash-tabs {
+    display: flex;
+    gap: 0.25rem;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: 0.25rem;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+}
+
+.dash-tab {
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.dash-tab:hover {
+    color: var(--text-primary);
+}
+
+.dash-tab.active {
+    background: var(--accent-gradient);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+}
+
+.dash-panel {
+    display: none;
+}
+
+.dash-panel.active {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Timeline */
+.timeline-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+}
+
+.timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-left: 3px solid var(--border-color);
+    margin-left: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 1rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    border: 2px solid var(--bg-primary);
+}
+
+.timeline-time {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    min-width: 50px;
+    padding-top: 0.1rem;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-subject {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.timeline-duration {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.timeline-empty {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+}
+
+/* Reports */
+.report-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+}
+
+.report-period-tabs {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.report-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.report-card {
+    padding: 1.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+}
+
+.report-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.report-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.report-stat {
+    text-align: center;
+    padding: 1rem;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+}
+
+.report-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    display: block;
+}
+
+.report-stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Range input */
+.range-input {
+    width: 100%;
+    accent-color: var(--accent-primary);
+}
+
+/* Sidebar footer improvements */
+.sidebar-footer {
+    padding: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.sidebar-footer-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 0.6rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--sidebar-text);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 1.2rem;
+}
+
+.sidebar-footer-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-footer-btn.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}

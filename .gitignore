@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Electron build
+dist/
+
+# Dev files
+*.bat
+*.vbs
+launch.js
+main.js
+preload.js
+test-electron.js
+create-shortcut.vbs
+package.json
+package-lock.json
+src/
+
+# OS
+Thumbs.db
+.DS_Store
